@@ -1,0 +1,23 @@
+# Local environment and secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local application data (SQLite database, WAL/SHM files)
+data/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Browser smoke artifacts (fixture-only screenshots; never contain private data)
+tests/browser/artifacts/
+
+# Local source checkpoints
+checkpoint-*/

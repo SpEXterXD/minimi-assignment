@@ -1,0 +1,51 @@
+{
+  "name": "minimi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local research chat with conversation history and web search.",
+  "engines": {
+    "node": ">=26.13.0 <27"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --watch src/server/index.ts",
+    "dev:web": "vite",
+    "build": "npm run typecheck && npm run build:client",
+    "build:client": "vite build",
+    "typecheck": "npm run typecheck:server && npm run typecheck:test && npm run typecheck:client && npm run typecheck:tools",
+    "typecheck:server": "tsc -p tsconfig.server.json",
+    "typecheck:test": "tsc -p tsconfig.test.json",
+    "typecheck:client": "tsc -p tsconfig.client.json",
+    "typecheck:tools": "tsc -p tsconfig.tools.json",
+    "test": "vitest run",
+    "test:http": "vitest run --config vitest.integration.config.ts",
+    "probe": "node src/server/probe.ts",
+    "start": "node src/server/index.ts",
+    "smoke:browser": "node tests/browser/smoke.mjs",
+    "evaluate:live": "node scripts/evaluate-live.mjs"
+  },
+  "dependencies": {
+    "chrono-node": "^2.10.3",
+    "fastify": "^5.12.8",
+    "lucide-react": "^1.78.0",
+    "luxon": "^3.7.2",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "typescript": "5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}
